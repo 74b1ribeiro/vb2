@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quer namorar comigo?</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #fff0f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  img {
+    width: 150px;
+  }
+  h1 {
+    color: #ff4d6d;
+    font-size: 20px;
+  }
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    position: relative;
+  }
+  #sim {
+    background: pink;
+    margin-top: 10px;
+  }
+  #nao {
+    background: lightgray;
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <img src="./ursinho-fofo-apaixonado.gif" alt="Ursinho fofo">
+  <h1>Quer namorar comigo?</h1>
+  <button id="sim">Sim ❤️</button>
+  <button id="nao">Não 😢</button>
+</div>
+
+<script>
+
+let nao = document.getElementById("nao");
+let container = document.getElementById("container");
+
+function moverBotao() {
+  let maxX = container.clientWidth - nao.offsetWidth;
+  let maxY = container.clientHeight - nao.offsetHeight;
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+  nao.style.left = x + "px";
+  nao.style.top = y + "px";
+}
+
+// PC
+nao.addEventListener("mouseover", moverBotao);
+
+// Mobile
+nao.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moverBotao();
+});
+
+document.getElementById("sim").addEventListener("click", () => {
+  alert("Ebaa! 🥰❤️");
+});
+</script>
+
+</body>
+</html>
